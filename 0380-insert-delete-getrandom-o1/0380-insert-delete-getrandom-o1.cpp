@@ -3,34 +3,39 @@ public:
     RandomizedSet() {}
 
     bool insert(int val) {
-        if (mp.contains(val)) {
-            return false;
-        } else {
+        if (mp.find(val) == mp.end()) {
             mp[val] = v.size();
             v.push_back(val);
+
             return true;
         }
+
+        return false;
     }
 
     bool remove(int val) {
-        if (mp.contains(val)) {
-            int temp = v[v.size() - 1];
-            v[v.size() - 1] = val;
+        if (mp.find(val) != mp.end()) {
+            int temp = v.back();
             v[mp[val]] = temp;
-            v.pop_back();
             mp[temp] = mp[val];
+            v.pop_back();
             mp.erase(val);
+
             return true;
-        } else {
-            return false;
         }
+
+        return false;
     }
 
-    int getRandom() { return v[rand() % v.size()]; }
+    int getRandom() {
+        if (v.size())
+            return v[rand() % v.size()];
+        return 0;
+    }
 
 private:
-    vector<int> v;
     unordered_map<int, int> mp;
+    vector<int> v;
 };
 
 /**
