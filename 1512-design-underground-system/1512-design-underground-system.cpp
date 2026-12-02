@@ -3,38 +3,28 @@ public:
     UndergroundSystem() {}
 
     void checkIn(int id, string stationName, int t) {
-        if (user.find(id) != user.end() and user[id].second != -1) {
-            return;
-        } else {
-            user[id] = {stationName, t};
+        if (checkedIn.find(id) == checkedIn.end()) {
+            checkedIn[id] = {stationName, t};
         }
     }
 
     void checkOut(int id, string stationName, int t) {
-        if (user.find(id) == user.end() or user[id].second == -1) {
-            return;
-        } else {
-            if (avg.find({user[id].first, stationName}) == avg.end()) {
-                avg[{user[id].first, stationName}] = {t - user[id].second, 1};
-            } else {
-                avg[{user[id].first, stationName}].first +=
-                    (t - user[id].second -
-                     avg[{user[id].first, stationName}].first) *
-                    1.0 /
-                    ((avg[{user[id].first, stationName}].second + 1) * 1.0);
-                avg[{user[id].first, stationName}].second++;
-            }
-            user[id].second = -1;
+        if (checkedIn.find(id) != checkedIn.end()) {
+            sums[{checkedIn[id].first, stationName}].first +=
+                t - checkedIn[id].second;
+            sums[{checkedIn[id].first, stationName}].second++;
+            checkedIn.erase(id);
         }
     }
 
     double getAverageTime(string startStation, string endStation) {
-        return avg[{startStation, endStation}].first;
+        return sums[{startStation, endStation}].first * 1.0 /
+               sums[{startStation, endStation}].second;
     }
 
 private:
-    map<pair<string, string>, pair<double, int>> avg;
-    map<int, pair<string, int>> user;
+    map<pair<string, string>, pair<int, int>> sums;
+    map<int, pair<string, int>> checkedIn;
 };
 
 /**
