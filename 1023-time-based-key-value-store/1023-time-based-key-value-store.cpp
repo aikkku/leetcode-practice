@@ -3,43 +3,32 @@ public:
     TimeMap() {}
 
     void set(string key, string value, int timestamp) {
-        great_mp[key].push_back({timestamp, value});
-
-        // struct {
-        //     bool operator()(pair<int, string> l, pair<int, string> h) {
-        //         return l.first > h.first;
-        //     }
-        // } CustomCompare;
-
-        // sort(great_mp[key].begin(), great_mp[key].end(), CustomCompare);
+        mp[key].push_back({value, timestamp});
+        // sort(mp[key].begin(), mp[key].end(),
+        //      [](const pair<string, int>& a, const pair<string, int>& b) {
+        //          return a.second < b.second;
+        //      });
     }
 
     string get(string key, int timestamp) {
-        if (great_mp[key].empty())
-            return "";
+        vector<pair<string, int>>& v = mp[key];
 
-        int l = 0, r = great_mp[key].size() - 1;
-        int mid, best = 0;
-        while (l <= r) {
+        int l = 0, r = v.size(), mid = -1;
+        while (l < r) {
             mid = (r - l) / 2 + l;
 
-            if (great_mp[key][mid].first == timestamp) {
-                return great_mp[key][mid].second;
-            } else if (great_mp[key][mid].first < timestamp) {
-                best = mid;
+            if (v[mid].second <= timestamp) {
                 l = mid + 1;
             } else {
-                r = mid - 1;
+                r = mid;
             }
         }
 
-        return great_mp[key][best].first <= timestamp
-                   ? great_mp[key][best].second
-                   : "";
+        return l == 0 ? "" : v[l - 1].first;
     }
 
 private:
-    unordered_map<string, vector<pair<int, string>>> great_mp;
+    unordered_map<string, vector<pair<string, int>>> mp;
 };
 
 /**
