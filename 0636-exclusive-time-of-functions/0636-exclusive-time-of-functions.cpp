@@ -1,45 +1,59 @@
 class Solution {
 public:
     vector<int> exclusiveTime(int n, vector<string>& logs) {
-        vector<int> tracker(n);
-        stack<pair<int, int>> st;
+        vector<int> fun(n, 0);
 
-        int previousTime = 0;
+        stack<tuple<int, int, int>> st;
+        // id, startTime, summedTime
 
-        for (int i = 0; i < logs.size(); i++) {
-            // id
-            int idIterator = logs[i].find(":");
-            cout << logs[i].substr(0, idIterator) << " ";
-            int id = stoi(logs[i].substr(0, idIterator));
-            logs[i][idIterator] = '#';
+        int lastEnd = 0;
 
-            // s/e
-            cout << logs[i][idIterator + 1] << " ";
-            bool start = logs[i][idIterator + 1] == 's';
-
-            // timestamp
-            int timeIterator = logs[i].find(":");
-            cout << logs[i].substr(timeIterator + 1) << " ";
-            int time = stoi(logs[i].substr(timeIterator + 1));
-
-            // string manipulation is done
-
-            if (start) {
-                if (!st.empty())
-                    tracker[st.top().first] += time - previousTime;
-                previousTime = time;
-                st.push({id, time});
-            } else {
-                if (!st.empty() && st.top().first == id) {
-                    tracker[st.top().first] += time - previousTime + 1;
-                    previousTime = time + 1;
-                    st.pop();
-                } else {
-                    return {};
+        for (const string& log : logs) {
+            int colon = 0;
+            string funId, funStatus, funTimestamp;
+            for (char c : log) {
+                if (c == ':')
+                    colon++;
+                else {
+                    if (colon == 0) {
+                        funId += c;
+                    } else if (colon == 1) {
+                        funStatus += c;
+                    } else if (colon == 2) {
+                        funTimestamp += c;
+                    }
                 }
+            }
+
+            cout << funId << " # " << funStatus << " # " << funTimestamp
+                 << endl;
+
+            int funIdInt = stoi(funId), funTimestampInt = stoi(funTimestamp);
+
+            if (funStatus == "start") {
+                if (!st.empty())
+                    get<2>(st.top()) +=
+                        funTimestampInt - max(lastEnd, get<1>(st.top()));
+                st.push({funIdInt, funTimestampInt, 0});
+            } else {
+                if (!st.empty()) {
+                    const auto& funTuple = st.top();
+                    if (get<0>(funTuple) == funIdInt) {
+                        // cout << funIdInt << ' ' << funTimestampInt << '-'
+                        //      << max(lastEnd, get<1>(funTuple)) << '+'
+                        //      << get<2>(funTuple) << endl;
+                        fun[funIdInt] += funTimestampInt -
+                                         max(lastEnd, get<1>(funTuple)) +
+                                         get<2>(funTuple) + 1;
+                        lastEnd = funTimestampInt + 1;
+                        st.pop();
+                    } else
+                        return {};
+                } else
+                    return {};
             }
         }
 
-        return tracker;
+        return fun;
     }
 };
