@@ -1,14 +1,15 @@
 class Solution {
 public:
     vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {
-        struct {
-            bool operator()(const vector<int> c1, const vector<int> c2) const {
-                return sqrt(pow(c1[0], 2) + pow(c1[1], 2)) >
-                       sqrt(pow(c2[0], 2) + pow(c2[1], 2));
-            }
-        } coordinatesCompare;
 
-        priority_queue pq(points.begin(), points.end(), coordinatesCompare);
+        auto cmp = [](const vector<int>& a, const vector<int>& b) {
+            return (a[0] * a[0] + a[1] * a[1]) > (b[0] * b[0] + b[1] * b[1]); // why the biggest one is first?
+        };
+        priority_queue<vector<int>, vector<vector<int>>, decltype(cmp)> pq(cmp);
+
+        for (const auto& p : points) {
+            pq.push(p);
+        }
 
         vector<vector<int>> ans;
         for (int i = 0; i < k; i++) {
