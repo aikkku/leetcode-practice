@@ -1,6 +1,6 @@
 class Solution {
 public:
-    bool validP(string s, int& l, int& r) {
+    bool validP(const string& s, int& l, int& r) {
         while (l <= r) {
             if (!isalnum(s[l])) {
                 l++;
@@ -17,7 +17,7 @@ public:
         return true;
     }
 
-    bool validPalindrome(string s) {
+    bool validPalindrome(const string& s) {
         int l = 0, r = s.size() - 1;
         if (validP(s, l, r)) {
             return true;
