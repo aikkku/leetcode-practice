@@ -1,40 +1,26 @@
 class Solution {
 public:
-    string s1, s2, s3;
-
-    map<pair<int, int>, bool> memo;
-
-    bool helper(int i1, int i2, int i3) {
-        if (memo.find({i1, i2}) != memo.end())
-            return memo[{i1, i2}];
-
-        if (i1 == s1.size() and i2 == s2.size() and i3 == s3.size()) {
-            return memo[{i1, i2}] = true;
-        } else if (i3 == s3.size()) {
-            return false;
-        }
-
-        bool res = false;
-
-        if (i1 < s1.size() and s1[i1] == s3[i3]) {
-            res = helper(i1 + 1, i2, i3 + 1);
-        }
-
-        if (!res and i2 < s2.size() and s2[i2] == s3[i3]) {
-            res = helper(i1, i2 + 1, i3 + 1);
-        }
-
-        return memo[{i1, i2}] = res;
-    }
-
-    bool isInterleave(string s11, string s22, string s33) {
-        if (s11.size() + s22.size() != s33.size())
+    bool isInterleave(string s1, string s2, string s3) {
+        if (s1.size() + s2.size() != s3.size())
             return false;
 
-        s1 = s11;
-        s2 = s22;
-        s3 = s33;
+        int n = s1.size(), m = s2.size();
 
-        return helper(0, 0, 0);
+        vector<vector<bool>> dp(n + 1, vector<bool>(m + 1, false));
+
+        dp[n][m] = true;
+
+        for (int i = n; i > -1; i--) {
+            for (int j = m; j > -1; j--) {
+                if (i < n && s1[i] == s3[i + j] && dp[i + 1][j]) {
+                    dp[i][j] = true;
+                }
+                if (j < m && s2[j] == s3[i + j] && dp[i][j + 1]) {
+                    dp[i][j] = true;
+                }
+            }
+        }
+
+        return dp[0][0];
     }
 };
