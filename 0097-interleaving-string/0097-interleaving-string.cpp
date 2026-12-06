@@ -2,14 +2,14 @@ class Solution {
 public:
     string s1, s2, s3;
 
-    map<tuple<int, int, int>, bool> memo;
+    map<pair<int, int>, bool> memo;
 
     bool helper(int i1, int i2, int i3) {
-        if (memo.find({i1, i2, i3}) != memo.end())
-            return memo[{i1, i2, i3}];
+        if (memo.find({i1, i2}) != memo.end())
+            return memo[{i1, i2}];
 
         if (i1 == s1.size() and i2 == s2.size() and i3 == s3.size()) {
-            return memo[{i1, i2, i3}] = true;
+            return memo[{i1, i2}] = true;
         } else if (i3 == s3.size()) {
             return false;
         }
@@ -24,7 +24,7 @@ public:
             res = helper(i1, i2 + 1, i3 + 1);
         }
 
-        return memo[{i1, i2, i3}] = res;
+        return memo[{i1, i2}] = res;
     }
 
     bool isInterleave(string s11, string s22, string s33) {
