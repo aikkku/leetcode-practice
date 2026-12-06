@@ -1,29 +1,39 @@
 class Solution {
 public:
-    string str1, str2, str3;
+    string s1, s2, s3;
 
     map<tuple<int, int, int>, bool> memo;
 
-    bool helper(int i, int j, int k) {
-        if (memo.contains({i, j, k}))
-            return memo[{i, j, k}];
-        if (i == str1.size() and j == str2.size() and k == str3.size())
-            return memo[{i, j, k}] = true;
+    bool helper(int i1, int i2, int i3) {
+        if (memo.find({i1, i2, i3}) != memo.end())
+            return memo[{i1, i2, i3}];
 
-        if ((i >= str1.size() or str3[k] != str1[i]) and
-            (j >= str2.size() or str3[k] != str2[j])) {
-            return memo[{i, j, k}] = false;
-        } else {
-            return memo[{i, j, k}] =
-                       ((i < str1.size() and str3[k] == str1[i]) &&
-                        helper(i + 1, j, k + 1)) ||
-                       ((j < str2.size() and str3[k] == str2[j]) &&
-                        helper(i, j + 1, k + 1));
+        if (i1 == s1.size() and i2 == s2.size() and i3 == s3.size()) {
+            return memo[{i1, i2, i3}] = true;
+        } else if (i3 == s3.size()) {
+            return false;
         }
+
+        bool res = false;
+
+        if (i1 < s1.size() and s1[i1] == s3[i3]) {
+            res = helper(i1 + 1, i2, i3 + 1);
+        }
+
+        if (!res and i2 < s2.size() and s2[i2] == s3[i3]) {
+            res = helper(i1, i2 + 1, i3 + 1);
+        }
+
+        return memo[{i1, i2, i3}] = res;
     }
 
-    bool isInterleave(string s1, string s2, string s3) {
-        str1 = s1, str2 = s2, str3 = s3;
+    bool isInterleave(string s11, string s22, string s33) {
+        if (s11.size() + s22.size() != s33.size())
+            return false;
+
+        s1 = s11;
+        s2 = s22;
+        s3 = s33;
 
         return helper(0, 0, 0);
     }
