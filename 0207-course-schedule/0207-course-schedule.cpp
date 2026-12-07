@@ -1,46 +1,66 @@
 class Solution {
-    struct Node{
+public:
+    struct Node {
         int val;
         vector<Node*> ns;
+
         Node() {}
     };
-public:
-    vector<Node*> v;
-    unordered_set<int> path;
-    unordered_set<int> visited;
-    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        for(int i = 0; i < numCourses; i++) {
-            Node* temp = new Node();
-            temp->val = i;
-            v.push_back(temp);
+
+    bool cycle = false;
+
+    unordered_map<int, Node*> nodes;
+    vector<int> visited;
+
+    void dfs(int id, vector<int>& topSort) {
+        if (cycle)
+            return;
+
+        if (visited[id] == 2)
+            return;
+
+        if (visited[id] == 1) {
+            cycle = true;
+            return;
         }
 
-        for(const vector<int>& p : prerequisites) {
-            v[p[0]]->ns.push_back(v[p[1]]);
+        visited[id] = 1;
+
+        for (int i = 0; i < nodes[id]->ns.size(); i++) {
+            dfs(nodes[id]->ns[i]->val, topSort);
+            if (cycle)
+                return;
         }
 
-        for(int i = 0; i < numCourses; i++) {
-            if(!dfs(i)) return false;
-            visited.insert(i);
-            path.erase(i);
-        }
+        visited[id] = 2;
 
-        return true;
+        topSort.push_back(id);
     }
 
-    bool dfs(int i) {
-        if(path.count(i)) return false;
-        if(visited.count(i)) return true;
-        Node* temp = v[i];
-        path.insert(i);
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+        visited = vector<int>(numCourses, 0);
 
-        for(int i = 0; i < temp->ns.size(); i++) {
-            if(!dfs(temp->ns[i]->val)) return false;
+        for (int i = 0; i < numCourses; i++) {
+            Node* temp = new Node();
+            temp->val = i;
+
+            nodes[i] = temp;
         }
 
-        visited.insert(i);
-        path.erase(i);
+        for (const vector<int>& preq : prerequisites) {
+            nodes[preq[0]]->ns.push_back(nodes[preq[1]]);
+        }
 
-        return true;
+        vector<int> topSort;
+
+        for (int i = 0; i < numCourses; i++) {
+            dfs(i, topSort);
+            if (cycle) {
+                cout << "CYCLE";
+                return false;
+            }
+        }
+
+        return topSort.size() == numCourses;
     }
 };
