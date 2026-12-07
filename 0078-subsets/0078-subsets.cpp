@@ -2,24 +2,23 @@ class Solution {
 public:
     vector<vector<int>> ans;
 
-    void helper(vector<int>& nums, int i, vector<int> temp) {
-        if(i >= nums.size()) {
+    void helper(vector<int>& nums, vector<int> temp, int i) {
+        if (i >= nums.size())
             ans.push_back(temp);
-            return;
+        else {
+            helper(nums, temp, i + 1);
+
+            temp.push_back(nums[i]);
+
+            helper(nums, temp, i + 1);
+
+            temp.pop_back();
         }
-
-        helper(nums, i + 1, temp);
-
-        temp.push_back(nums[i]);
-
-        helper(nums, i + 1, temp);
-
-        // temp.pop_back();
     }
 
     vector<vector<int>> subsets(vector<int>& nums) {
-        vector<int> temp;
-        helper(nums, 0, temp);
+        helper(nums, {}, 0);
+
         return ans;
     }
 };
