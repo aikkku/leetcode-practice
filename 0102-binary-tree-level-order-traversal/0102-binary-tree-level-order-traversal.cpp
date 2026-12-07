@@ -6,28 +6,33 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
+ * right(right) {}
  * };
  */
-
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
+        if (!root)
+            return {};
+
         queue<TreeNode*> q;
+        q.push(root);
+
         vector<vector<int>> ans;
 
-        if(root) q.push(root);
+        while (!q.empty()) {
+            int qSize = q.size();
 
-        while(!q.empty()) {
             vector<int> temp;
+            for (int i = 0; i < qSize; i++) {
+                if (q.front()->left != nullptr)
+                    q.push(q.front()->left);
+                if (q.front()->right != nullptr)
+                    q.push(q.front()->right);
 
-            int l = q.size();
-            while(l--) {
-                TreeNode* tt = q.front();
-                temp.push_back(tt->val);
+                temp.push_back(q.front()->val);
                 q.pop();
-                if(tt->left) q.push(tt->left);
-                if(tt->right) q.push(tt->right);
             }
 
             ans.push_back(temp);
