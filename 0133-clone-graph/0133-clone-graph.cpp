@@ -24,27 +24,32 @@ public:
     unordered_map<int, Node*> exists;
     Node* cloneGraph(Node* node) {
         Node* ans = new Node();
-        if(!node) return node;
+
+        if (!node)
+            return nullptr;
 
         ans->val = node->val;
         exists[ans->val] = ans;
+
         queue<Node*> q;
         q.push(node);
-        while(!q.empty()) {
+        while (!q.empty()) {
             Node* cur = q.front();
+
             q.pop();
 
-            for(int i = 0; i < cur->neighbors.size(); i++) {
-                if(exists.count(cur->neighbors[i]->val) == 0){
+            for (int i = 0; i < cur->neighbors.size(); i++) {
+                if (exists.find(cur->neighbors[i]->val) == exists.end()) {
                     Node* temp = new Node(cur->neighbors[i]->val);
-                    exists[cur->neighbors[i]->val] = temp;
+                    exists[temp->val] = temp;
                     q.push(cur->neighbors[i]);
                 }
 
-                exists[cur->val]->neighbors.push_back(exists[cur->neighbors[i]->val]);
+                cout << cur->val << ' ';
+                exists[cur->val]->neighbors.push_back(
+                    exists[cur->neighbors[i]->val]);
             }
         }
-
         return ans;
     }
 };
