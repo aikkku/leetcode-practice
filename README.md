@@ -765,4 +765,8 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | ------- |
 | [0133-clone-graph](https://github.com/aikkku/leetcode-practice/tree/master/0133-clone-graph) |
 | [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
+## Longest Common Subsequence
+|  |
+| ------- |
+| [1250-longest-common-subsequence](https://github.com/aikkku/leetcode-practice/tree/master/1250-longest-common-subsequence) |
 <!---LeetCode Topics End-->
