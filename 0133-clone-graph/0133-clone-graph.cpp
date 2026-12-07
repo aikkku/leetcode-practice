@@ -22,34 +22,26 @@ public:
 class Solution {
 public:
     unordered_map<int, Node*> exists;
-    Node* cloneGraph(Node* node) {
-        Node* ans = new Node();
 
+    void dfs(Node* node) {
+        if (exists.find(node->val) != exists.end())
+            return;
+
+        Node* cur = new Node(node->val);
+        exists[cur->val] = cur;
+
+        for (int i = 0; i < node->neighbors.size(); i++) {
+            dfs(node->neighbors[i]);
+            cur->neighbors.push_back(exists[node->neighbors[i]->val]);
+        }
+    }
+
+    Node* cloneGraph(Node* node) {
         if (!node)
             return nullptr;
 
-        ans->val = node->val;
-        exists[ans->val] = ans;
+        dfs(node);
 
-        queue<Node*> q;
-        q.push(node);
-        while (!q.empty()) {
-            Node* cur = q.front();
-
-            q.pop();
-
-            for (int i = 0; i < cur->neighbors.size(); i++) {
-                if (exists.find(cur->neighbors[i]->val) == exists.end()) {
-                    Node* temp = new Node(cur->neighbors[i]->val);
-                    exists[temp->val] = temp;
-                    q.push(cur->neighbors[i]);
-                }
-
-                cout << cur->val << ' ';
-                exists[cur->val]->neighbors.push_back(
-                    exists[cur->neighbors[i]->val]);
-            }
-        }
-        return ans;
+        return exists[node->val];
     }
 };
