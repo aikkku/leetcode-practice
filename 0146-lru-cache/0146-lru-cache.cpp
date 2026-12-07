@@ -2,87 +2,78 @@ class LRUCache {
 public:
     LRUCache(int capacity) {
         this->capacity = capacity;
+        this->dummy = new Node(-1, -1);
+        this->tail = dummy;
+        dummy->next = dummy;
+        dummy->prev = dummy;
     }
-    
-    int get(int key) {
-        if(this->mp.find(key) == this->mp.end()) return -1;
+
+    void toHead(int key) {
         Node* cur = mp[key];
-        if(cur == this->first) {
-            if (this->mp.size()>1) {
-                first = cur->next;
-                if (first) first->prev = nullptr;
-                this->last->next = cur;
-                cur->prev = this->last;
-                cur->next = nullptr;
-                last = cur;
-            }
-        } else if (cur != this->last) {
-            if (cur->prev) cur->prev->next = cur->next;
-            if (cur->next) cur->next->prev = cur->prev;
-            cur->prev = this->last;
-            this->last->next = cur;
-            cur->next = nullptr;
-            this->last = cur;
+        if (cur->next && cur->prev) {
+            cur->prev->next = cur->next;
+            cur->next->prev = cur->prev;
         }
 
-        return cur->val.second;
+        cur->next = dummy->next;
+        cur->prev = dummy;
+        dummy->next->prev = cur;
+        dummy->next = cur;
     }
-    
+
+    int get(int key) {
+        if (mp.find(key) == mp.end()) {
+            return -1;
+        }
+
+        toHead(key);
+        return mp[key]->value;
+    }
+
     void put(int key, int value) {
-        if (mp.find(key) != mp.end()) {
-            Node* existing = mp[key];
-            existing->val.second = value;
-            if (existing != last) {
-                if (existing == first) {
-                    first = existing->next;
-                    if (first) first->prev = nullptr;
-                }
-                if (existing->prev) existing->prev->next = existing->next;
-                if (existing->next) existing->next->prev = existing->prev;
-                existing->prev = last;
-                existing->next = nullptr;
-                last->next = existing;
-                last = existing;
-            }
-            return;
-        }
-
-        Node* cur = new Node({key, value});
-        if(this->mp.empty()) {
-            this->first = cur;
-            this->last = cur;
-        } else if(this->mp.size() < this->capacity) {
-            cur->prev = this->last;
-            this->last->next = cur;
-            this->last = cur;
+        if (mp.find(key) == mp.end()) {
+            mp[key] = new Node(key, value);
         } else {
-            cur->prev = this->last;
-            this->last->next = cur;
-            this->last = cur;
-
-            mp.erase(this->first->val.first);
-            Node* oldFirst = this->first;
-            this->first = this->first->next;
-            if (this->first) this->first->prev = nullptr;
-            delete oldFirst;
+            mp[key]->value = value;
         }
-        this->mp[key] = cur;
+
+        toHead(key);
+
+        if (mp.size() > capacity) {
+            tail = dummy->prev;
+
+            int deleteKey = tail->key;
+            Node* newTail = tail->prev;
+
+            newTail->next = tail->next;
+            tail->next->prev = newTail;
+
+            mp.erase(deleteKey);
+        }
     }
 
-private:
-    int capacity;
     struct Node {
-        pair<int, int> val;
-        Node* next;
-        Node* prev;
-        
-        Node(pair<int, int> val) {
-            this->val = val;
-            this->next = nullptr;
-            this->prev = nullptr;
+        Node* prev = nullptr;
+        Node* next = nullptr;
+        int key, value;
+
+        Node(int key, int value) {
+            this->key = key;
+            this->value = value;
         }
     };
-    Node* first;
-    Node* last;
+
+private:
     unordered_map<int, Node*> mp;
+    Node* dummy;
+    Node* tail;
+
+    int capacity;
 };
+
+/**
+ * Your LRUCache object will be instantiated and called as such:
+ * LRUCache* obj = new LRUCache(capacity);
+ * int param_1 = obj->get(key);
+ * obj->put(key,value);
+ */
