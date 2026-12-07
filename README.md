@@ -275,6 +275,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0399-evaluate-division](https://github.com/aikkku/leetcode-practice/tree/master/0399-evaluate-division) |
 | [0695-max-area-of-island](https://github.com/aikkku/leetcode-practice/tree/master/0695-max-area-of-island) |
 | [1350-remove-sub-folders-from-the-filesystem](https://github.com/aikkku/leetcode-practice/tree/master/1350-remove-sub-folders-from-the-filesystem) |
+| [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
 | [2400-minimum-score-after-removals-on-a-tree](https://github.com/aikkku/leetcode-practice/tree/master/2400-minimum-score-after-removals-on-a-tree) |
 ## Math
 |  |
@@ -409,6 +410,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0695-max-area-of-island](https://github.com/aikkku/leetcode-practice/tree/master/0695-max-area-of-island) |
 | [1036-rotting-oranges](https://github.com/aikkku/leetcode-practice/tree/master/1036-rotting-oranges) |
 | [1171-shortest-path-in-binary-matrix](https://github.com/aikkku/leetcode-practice/tree/master/1171-shortest-path-in-binary-matrix) |
+| [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
 ## Backtracking
 |  |
 | ------- |
@@ -749,6 +751,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | ------- |
 | [0128-longest-consecutive-sequence](https://github.com/aikkku/leetcode-practice/tree/master/0128-longest-consecutive-sequence) |
 | [0200-number-of-islands](https://github.com/aikkku/leetcode-practice/tree/master/0200-number-of-islands) |
+| [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
 ## Randomized
 |  |
 | ------- |
@@ -761,4 +764,5 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 |  |
 | ------- |
 | [0133-clone-graph](https://github.com/aikkku/leetcode-practice/tree/master/0133-clone-graph) |
+| [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
 <!---LeetCode Topics End-->
