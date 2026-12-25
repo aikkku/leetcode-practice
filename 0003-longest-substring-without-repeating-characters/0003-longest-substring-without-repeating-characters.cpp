@@ -1,16 +1,15 @@
 class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        int ans = 0;
-        int L = 0;
         unordered_map<char, int> mp;
-        for(int R = 0; R < s.length(); R++) {
-            mp[s[R]]++;
-            while(mp[s[R]] == 2) {
-                mp[s[L]]--;
-                L++;
+        int l = 0, ans = 0;
+        for (int i = 0; i < s.size(); i++) {
+            mp[s[i]]++;
+            while (mp[s[i]] == 2) {
+                mp[s[l]]--;
+                l++;
             }
-            ans = max(ans, R - L + 1);
+            ans = max(ans, i - l + 1);
         }
 
         return ans;
