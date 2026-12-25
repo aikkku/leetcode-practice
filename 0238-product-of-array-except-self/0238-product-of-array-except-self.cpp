@@ -1,20 +1,20 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        int n = nums.size();
-        vector<int> suf(n, 1);
+        vector<int> suffix(nums.size());
 
-        for(int i = n - 2; i > -1; i--) {
-            suf[i] = suf[i + 1] * nums[i + 1];
+        int product = 1;
+        for (int i = nums.size() - 1; i > -1; i--) {
+            suffix[i] = product;
+            product *= nums[i];
         }
 
-        vector<int> ans(n, 1);
-        int cur = 1;
-        for(int i = 0; i < n; i++) {
-            ans[i] = cur*suf[i];
-            cur*= nums[i];
+        product = 1;
+        for (int i = 0; i < nums.size(); i++) {
+            suffix[i] *= product;
+            product *= nums[i];
         }
 
-        return ans;
+        return suffix;
     }
 };
