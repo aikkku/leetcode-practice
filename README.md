@@ -776,4 +776,8 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 |  |
 | ------- |
 | [0207-course-schedule](https://github.com/aikkku/leetcode-practice/tree/master/0207-course-schedule) |
+## Database
+|  |
+| ------- |
+| [0595-big-countries](https://github.com/aikkku/leetcode-practice/tree/master/0595-big-countries) |
 <!---LeetCode Topics End-->
