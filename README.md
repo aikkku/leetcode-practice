@@ -120,6 +120,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [1127-last-stone-weight](https://github.com/aikkku/leetcode-practice/tree/master/1127-last-stone-weight) |
 | [1171-shortest-path-in-binary-matrix](https://github.com/aikkku/leetcode-practice/tree/master/1171-shortest-path-in-binary-matrix) |
 | [1231-replace-elements-with-greatest-element-on-right-side](https://github.com/aikkku/leetcode-practice/tree/master/1231-replace-elements-with-greatest-element-on-right-side) |
+| [1249-snapshot-array](https://github.com/aikkku/leetcode-practice/tree/master/1249-snapshot-array) |
 | [1350-remove-sub-folders-from-the-filesystem](https://github.com/aikkku/leetcode-practice/tree/master/1350-remove-sub-folders-from-the-filesystem) |
 | [1445-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold](https://github.com/aikkku/leetcode-practice/tree/master/1445-number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold) |
 | [1478-maximum-number-of-events-that-can-be-attended](https://github.com/aikkku/leetcode-practice/tree/master/1478-maximum-number-of-events-that-can-be-attended) |
@@ -167,6 +168,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0907-koko-eating-bananas](https://github.com/aikkku/leetcode-practice/tree/master/0907-koko-eating-bananas) |
 | [1023-time-based-key-value-store](https://github.com/aikkku/leetcode-practice/tree/master/1023-time-based-key-value-store) |
 | [1046-max-consecutive-ones-iii](https://github.com/aikkku/leetcode-practice/tree/master/1046-max-consecutive-ones-iii) |
+| [1249-snapshot-array](https://github.com/aikkku/leetcode-practice/tree/master/1249-snapshot-array) |
 | [1621-number-of-subsequences-that-satisfy-the-given-sum-condition](https://github.com/aikkku/leetcode-practice/tree/master/1621-number-of-subsequences-that-satisfy-the-given-sum-condition) |
 | [1851-maximum-number-of-events-that-can-be-attended-ii](https://github.com/aikkku/leetcode-practice/tree/master/1851-maximum-number-of-events-that-can-be-attended-ii) |
 | [2229-maximum-fruits-harvested-after-at-most-k-steps](https://github.com/aikkku/leetcode-practice/tree/master/2229-maximum-fruits-harvested-after-at-most-k-steps) |
@@ -373,6 +375,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0906-walking-robot-simulation](https://github.com/aikkku/leetcode-practice/tree/master/0906-walking-robot-simulation) |
 | [0940-fruit-into-baskets](https://github.com/aikkku/leetcode-practice/tree/master/0940-fruit-into-baskets) |
 | [1023-time-based-key-value-store](https://github.com/aikkku/leetcode-practice/tree/master/1023-time-based-key-value-store) |
+| [1249-snapshot-array](https://github.com/aikkku/leetcode-practice/tree/master/1249-snapshot-array) |
 | [1510-find-lucky-integer-in-an-array](https://github.com/aikkku/leetcode-practice/tree/master/1510-find-lucky-integer-in-an-array) |
 | [1512-design-underground-system](https://github.com/aikkku/leetcode-practice/tree/master/1512-design-underground-system) |
 | [1813-maximum-erasure-value](https://github.com/aikkku/leetcode-practice/tree/master/1813-maximum-erasure-value) |
@@ -490,6 +493,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0838-design-linked-list](https://github.com/aikkku/leetcode-practice/tree/master/0838-design-linked-list) |
 | [0860-design-circular-queue](https://github.com/aikkku/leetcode-practice/tree/master/0860-design-circular-queue) |
 | [1023-time-based-key-value-store](https://github.com/aikkku/leetcode-practice/tree/master/1023-time-based-key-value-store) |
+| [1249-snapshot-array](https://github.com/aikkku/leetcode-practice/tree/master/1249-snapshot-array) |
 | [1512-design-underground-system](https://github.com/aikkku/leetcode-practice/tree/master/1512-design-underground-system) |
 | [1582-design-browser-history](https://github.com/aikkku/leetcode-practice/tree/master/1582-design-browser-history) |
 | [1708-design-parking-system](https://github.com/aikkku/leetcode-practice/tree/master/1708-design-parking-system) |
@@ -803,4 +807,8 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 |  |
 | ------- |
 | [0239-sliding-window-maximum](https://github.com/aikkku/leetcode-practice/tree/master/0239-sliding-window-maximum) |
+## Persistent Data Structure
+|  |
+| ------- |
+| [1249-snapshot-array](https://github.com/aikkku/leetcode-practice/tree/master/1249-snapshot-array) |
 <!---LeetCode Topics End-->
