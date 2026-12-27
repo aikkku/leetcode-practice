@@ -811,4 +811,8 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 |  |
 | ------- |
 | [1249-snapshot-array](https://github.com/aikkku/leetcode-practice/tree/master/1249-snapshot-array) |
+## Quicksort
+|  |
+| ------- |
+| [0056-merge-intervals](https://github.com/aikkku/leetcode-practice/tree/master/0056-merge-intervals) |
 <!---LeetCode Topics End-->

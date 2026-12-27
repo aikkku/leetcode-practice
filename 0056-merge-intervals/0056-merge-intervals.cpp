@@ -2,23 +2,16 @@ class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
         map<int, int> mp;
-        for(int i = 0; i < intervals.size(); i++) {
-            mp[intervals[i][0]]++;
-            mp[intervals[i][1]]--;
+        for (int i = 0; i < intervals.size(); i++) {
+            mp[intervals[i][0]] = max(mp[intervals[i][0]], intervals[i][1]);
         }
 
-        int b = 0;
-
         vector<vector<int>> ans;
-        vector<int> temp;
-        for(auto& [key, value] : mp) {
-            if(temp.empty()) temp.push_back(key);
-            b += value;
-
-            if(b == 0) {
-                temp.push_back(key);
-                ans.push_back(temp);
-                temp.clear();
+        for (auto [first, second] : mp) {
+            if (ans.size() > 0 and ans[ans.size() - 1][1] >= first) {
+                ans[ans.size() - 1][1] = max(ans[ans.size() - 1][1], second);
+            } else {
+                ans.push_back({first, second});
             }
         }
 
