@@ -1,22 +1,27 @@
 class Solution {
 public:
-    bool check(vector<int>& piles, int h, int k) {
-        for (int bananas : piles) {
-            h -= (bananas + k - 1) / k;
+    long long check(const vector<int>& piles, int k) {
+        long long t = 0;
+        for (int i = 0; i < piles.size(); i++) {
+            t += (piles[i] + k - 1) / k;
         }
-        return 0 <= h;
 
-
+        return t;
     }
-    int minEatingSpeed(vector<int>& piles, int h) {
-        int r = *max_element(piles.begin(), piles.end()), l = 1, mid = 1;
-        while(r >= l) {
-            mid = l + (r-l)/2;
 
-            if(check(piles, h, mid)) r = mid-1;
-            else l = mid+1;
+    int minEatingSpeed(vector<int>& piles, int h) {
+        int l = 1, r = *max_element(piles.begin(), piles.end());
+        int mid;
+        while (l <= r) {
+            int mid = l + (r - l) / 2;
+
+            if (check(piles, mid) > h) {
+                l = mid + 1;
+            } else {
+                r = mid - 1;
+            }
         }
-        
-        return (r == l? r : l);
+
+        return l;
     }
 };
