@@ -20,6 +20,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0297-serialize-and-deserialize-binary-tree](https://github.com/aikkku/leetcode-practice/tree/master/0297-serialize-and-deserialize-binary-tree) |
 | [0394-decode-string](https://github.com/aikkku/leetcode-practice/tree/master/0394-decode-string) |
 | [0399-evaluate-division](https://github.com/aikkku/leetcode-practice/tree/master/0399-evaluate-division) |
+| [0402-remove-k-digits](https://github.com/aikkku/leetcode-practice/tree/master/0402-remove-k-digits) |
 | [0412-fizz-buzz](https://github.com/aikkku/leetcode-practice/tree/master/0412-fizz-buzz) |
 | [0424-longest-repeating-character-replacement](https://github.com/aikkku/leetcode-practice/tree/master/0424-longest-repeating-character-replacement) |
 | [0567-permutation-in-string](https://github.com/aikkku/leetcode-practice/tree/master/0567-permutation-in-string) |
@@ -233,6 +234,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | ------- |
 | [0011-container-with-most-water](https://github.com/aikkku/leetcode-practice/tree/master/0011-container-with-most-water) |
 | [0122-best-time-to-buy-and-sell-stock-ii](https://github.com/aikkku/leetcode-practice/tree/master/0122-best-time-to-buy-and-sell-stock-ii) |
+| [0402-remove-k-digits](https://github.com/aikkku/leetcode-practice/tree/master/0402-remove-k-digits) |
 | [0435-non-overlapping-intervals](https://github.com/aikkku/leetcode-practice/tree/master/0435-non-overlapping-intervals) |
 | [0680-valid-palindrome-ii](https://github.com/aikkku/leetcode-practice/tree/master/0680-valid-palindrome-ii) |
 | [1478-maximum-number-of-events-that-can-be-attended](https://github.com/aikkku/leetcode-practice/tree/master/1478-maximum-number-of-events-that-can-be-attended) |
@@ -260,6 +262,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0150-evaluate-reverse-polish-notation](https://github.com/aikkku/leetcode-practice/tree/master/0150-evaluate-reverse-polish-notation) |
 | [0155-min-stack](https://github.com/aikkku/leetcode-practice/tree/master/0155-min-stack) |
 | [0394-decode-string](https://github.com/aikkku/leetcode-practice/tree/master/0394-decode-string) |
+| [0402-remove-k-digits](https://github.com/aikkku/leetcode-practice/tree/master/0402-remove-k-digits) |
 | [0636-exclusive-time-of-functions](https://github.com/aikkku/leetcode-practice/tree/master/0636-exclusive-time-of-functions) |
 | [0735-asteroid-collision](https://github.com/aikkku/leetcode-practice/tree/master/0735-asteroid-collision) |
 | [0739-daily-temperatures](https://github.com/aikkku/leetcode-practice/tree/master/0739-daily-temperatures) |
@@ -751,6 +754,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | ------- |
 | [0042-trapping-rain-water](https://github.com/aikkku/leetcode-practice/tree/master/0042-trapping-rain-water) |
 | [0084-largest-rectangle-in-histogram](https://github.com/aikkku/leetcode-practice/tree/master/0084-largest-rectangle-in-histogram) |
+| [0402-remove-k-digits](https://github.com/aikkku/leetcode-practice/tree/master/0402-remove-k-digits) |
 | [0739-daily-temperatures](https://github.com/aikkku/leetcode-practice/tree/master/0739-daily-temperatures) |
 | [0883-car-fleet](https://github.com/aikkku/leetcode-practice/tree/master/0883-car-fleet) |
 ## Bucket Sort
