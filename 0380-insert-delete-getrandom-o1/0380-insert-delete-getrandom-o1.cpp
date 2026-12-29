@@ -3,35 +3,28 @@ public:
     RandomizedSet() {}
 
     bool insert(int val) {
-        if (mp.find(val) == mp.end()) {
-            mp[val] = v.size();
-            v.push_back(val);
+        if (mp.count(val))
+            return false;
 
-            return true;
-        }
+        mp[val] = v.size();
+        v.push_back(val);
 
-        return false;
+        return true;
     }
 
     bool remove(int val) {
-        if (mp.find(val) != mp.end()) {
-            int temp = v.back();
-            v[mp[val]] = temp;
-            mp[temp] = mp[val];
-            v.pop_back();
-            mp.erase(val);
+        if (!mp.count(val))
+            return false;
 
-            return true;
-        }
+        v[mp[val]] = v[v.size() - 1];
+        mp[v[mp[val]]] = mp[val];
+        mp.erase(val);
+        v.pop_back();
 
-        return false;
+        return true;
     }
 
-    int getRandom() {
-        if (v.size())
-            return v[rand() % v.size()];
-        return 0;
-    }
+    int getRandom() { return v[rand() % v.size()]; }
 
 private:
     unordered_map<int, int> mp;
