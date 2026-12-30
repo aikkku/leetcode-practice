@@ -6,39 +6,46 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
+ * right(right) {}
  * };
  */
 class Solution {
 public:
     vector<vector<int>> zigzagLevelOrder(TreeNode* root) {
+        vector<vector<int>> ans;
+
+        if (!root)
+            return ans;
+
         queue<TreeNode*> q;
-        int level = 0;
-        vector<vector<int>> v;
 
-        if(root) q.push(root);
+        q.push(root);
 
-        while(!q.empty()) {
-            vector<int> tv;
-            int l = q.size();
+        bool z = 1;
 
-            while(l--) {
-                TreeNode* temp = q.front();
+        while (!q.empty()) {
 
-                tv.push_back(temp->val);
+            int tempSize = q.size();
+            vector<int> temp;
+
+            for (int i = 0; i < tempSize; i++) {
+                if (q.front()->left)
+                    q.push(q.front()->left);
+                if (q.front()->right)
+                    q.push(q.front()->right);
+
+                temp.push_back(q.front()->val);
                 q.pop();
-
-                if(temp->left) q.push(temp->left);
-                if(temp->right) q.push(temp->right);
             }
-            
-            if(level%2) reverse(tv.begin(), tv.end());
 
-            v.push_back(tv);
+            z = !z;
+            if (z)
+                reverse(temp.begin(), temp.end());
 
-            level++;
+            ans.push_back(temp);
         }
 
-        return v;
+        return ans;
     }
 };
