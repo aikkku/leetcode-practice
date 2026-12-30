@@ -13,27 +13,29 @@
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
+        vector<vector<int>> ans;
+
         if (!root)
-            return {};
+            return ans;
 
         queue<TreeNode*> q;
         q.push(root);
 
-        vector<vector<int>> ans;
-
         while (!q.empty()) {
-            int qSize = q.size();
-
+            int tempSize = q.size();
             vector<int> temp;
-            for (int i = 0; i < qSize; i++) {
-                if (q.front()->left != nullptr)
+
+            for (int i = 0; i < tempSize; i++) {
+                if (q.front()->left)
                     q.push(q.front()->left);
-                if (q.front()->right != nullptr)
+                if (q.front()->right)
                     q.push(q.front()->right);
 
                 temp.push_back(q.front()->val);
                 q.pop();
             }
+
+            // cout << temp.size() << ' ';
 
             ans.push_back(temp);
         }
