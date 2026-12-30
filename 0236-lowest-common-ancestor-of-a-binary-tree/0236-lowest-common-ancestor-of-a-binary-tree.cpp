@@ -9,32 +9,30 @@
  */
 class Solution {
 public:
-    TreeNode* ans = nullptr;
+    // TreeNode* ans = nullptr;
 
-    int helper(TreeNode* root, TreeNode* r, TreeNode* q) {
-        if (!root)
-            return 0;
-
-        int local = 0;
-
-        if (root == r || root == q)
-            local = 1;
-
-        local += helper(root->left, r, q) + helper(root->right, r, q);
-
-        if (ans == nullptr && local == 2)
-            ans = root;
-        return local;
-    }
+    // int helper(TreeNode* root, TreeNode* r, TreeNode* q) {}
 
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        helper(root, p, q);
+        if (!root)
+            return nullptr;
 
-        // for (auto [rVal, score] : mp) {
-        //     cout << rVal << ' ' << score << endl;
-        // }
+        TreeNode *l = lowestCommonAncestor(root->left, p, q),
+                 *r = lowestCommonAncestor(root->right, p, q);
 
-        return ans;
+        if (l && r)
+            return root;
+        else {
+            if (root == p || root == q)
+                return root;
+
+            if (l)
+                return l;
+            else if (r)
+                return r;
+        }
+
+        return nullptr;
     }
 
     // unordered_map<int, int> mp;
