@@ -1,74 +1,80 @@
 class LRUCache {
 public:
+    struct Node {
+        int key;
+        int val;
+        Node* next;
+        Node* prev;
+        Node() {}
+    };
+
     LRUCache(int capacity) {
         this->capacity = capacity;
-        this->dummy = new Node(-1, -1);
-        this->tail = dummy;
+        dummy = new Node();
         dummy->next = dummy;
         dummy->prev = dummy;
     }
 
-    void toHead(int key) {
-        Node* cur = mp[key];
-        if (cur->next && cur->prev) {
-            cur->prev->next = cur->next;
-            cur->next->prev = cur->prev;
-        }
-
-        cur->next = dummy->next;
-        cur->prev = dummy;
-        dummy->next->prev = cur;
-        dummy->next = cur;
-    }
-
     int get(int key) {
-        if (mp.find(key) == mp.end()) {
-            return -1;
+        cout << "get(" << key << ")\n";
+        if (mp.count(key)) {
+            mp[key]->prev->next = mp[key]->next;
+            mp[key]->next->prev = mp[key]->prev;
+
+            mp[key]->next = dummy->next;
+            mp[key]->prev = dummy;
+
+            dummy->next->prev = mp[key];
+            dummy->next = mp[key];
+
+            return mp[key]->val;
         }
 
-        toHead(key);
-        return mp[key]->value;
+        return -1;
     }
 
     void put(int key, int value) {
-        if (mp.find(key) == mp.end()) {
-            mp[key] = new Node(key, value);
+        cout << "put(" << key << "," << value << ")\n";
+        if (mp.count(key)) {
+            mp[key]->prev->next = mp[key]->next;
+            mp[key]->next->prev = mp[key]->prev;
+
+            mp[key]->next = dummy->next;
+            mp[key]->prev = dummy;
+
+            dummy->next->prev = mp[key];
+            dummy->next = mp[key];
+
+            mp[key]->val = value;
         } else {
-            mp[key]->value = value;
-        }
 
-        toHead(key);
+            if (mp.size() == capacity) {
+                cout << mp.size() << " " << capacity
+                     << ". to remove: " << dummy->prev->key << "\n";
+                mp.erase(dummy->prev->key);
 
-        if (mp.size() > capacity) {
-            tail = dummy->prev;
+                dummy->prev->prev->next = dummy;
+                dummy->prev = dummy->prev->prev;
+            }
 
-            int deleteKey = tail->key;
-            Node* newTail = tail->prev;
+            Node* temp = new Node();
+            temp->key = key;
+            temp->val = value;
 
-            newTail->next = tail->next;
-            tail->next->prev = newTail;
+            mp[key] = temp;
 
-            mp.erase(deleteKey);
+            mp[key]->next = dummy->next;
+            mp[key]->prev = dummy;
+
+            dummy->next->prev = mp[key];
+            dummy->next = mp[key];
         }
     }
 
-    struct Node {
-        Node* prev = nullptr;
-        Node* next = nullptr;
-        int key, value;
-
-        Node(int key, int value) {
-            this->key = key;
-            this->value = value;
-        }
-    };
-
 private:
-    unordered_map<int, Node*> mp;
-    Node* dummy;
-    Node* tail;
-
     int capacity;
+    Node* dummy;
+    unordered_map<int, Node*> mp;
 };
 
 /**
