@@ -295,6 +295,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0329-longest-increasing-path-in-a-matrix](https://github.com/aikkku/leetcode-practice/tree/master/0329-longest-increasing-path-in-a-matrix) |
 | [0332-reconstruct-itinerary](https://github.com/aikkku/leetcode-practice/tree/master/0332-reconstruct-itinerary) |
 | [0399-evaluate-division](https://github.com/aikkku/leetcode-practice/tree/master/0399-evaluate-division) |
+| [0684-redundant-connection](https://github.com/aikkku/leetcode-practice/tree/master/0684-redundant-connection) |
 | [0695-max-area-of-island](https://github.com/aikkku/leetcode-practice/tree/master/0695-max-area-of-island) |
 | [1350-remove-sub-folders-from-the-filesystem](https://github.com/aikkku/leetcode-practice/tree/master/1350-remove-sub-folders-from-the-filesystem) |
 | [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
@@ -433,6 +434,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0322-coin-change](https://github.com/aikkku/leetcode-practice/tree/master/0322-coin-change) |
 | [0329-longest-increasing-path-in-a-matrix](https://github.com/aikkku/leetcode-practice/tree/master/0329-longest-increasing-path-in-a-matrix) |
 | [0399-evaluate-division](https://github.com/aikkku/leetcode-practice/tree/master/0399-evaluate-division) |
+| [0684-redundant-connection](https://github.com/aikkku/leetcode-practice/tree/master/0684-redundant-connection) |
 | [0695-max-area-of-island](https://github.com/aikkku/leetcode-practice/tree/master/0695-max-area-of-island) |
 | [1036-rotting-oranges](https://github.com/aikkku/leetcode-practice/tree/master/1036-rotting-oranges) |
 | [1171-shortest-path-in-binary-matrix](https://github.com/aikkku/leetcode-practice/tree/master/1171-shortest-path-in-binary-matrix) |
@@ -787,6 +789,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | ------- |
 | [0128-longest-consecutive-sequence](https://github.com/aikkku/leetcode-practice/tree/master/0128-longest-consecutive-sequence) |
 | [0200-number-of-islands](https://github.com/aikkku/leetcode-practice/tree/master/0200-number-of-islands) |
+| [0684-redundant-connection](https://github.com/aikkku/leetcode-practice/tree/master/0684-redundant-connection) |
 | [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
 ## Randomized
 |  |
@@ -801,6 +804,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | ------- |
 | [0133-clone-graph](https://github.com/aikkku/leetcode-practice/tree/master/0133-clone-graph) |
 | [0207-course-schedule](https://github.com/aikkku/leetcode-practice/tree/master/0207-course-schedule) |
+| [0684-redundant-connection](https://github.com/aikkku/leetcode-practice/tree/master/0684-redundant-connection) |
 | [1916-find-center-of-star-graph](https://github.com/aikkku/leetcode-practice/tree/master/1916-find-center-of-star-graph) |
 | [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
 ## Longest Common Subsequence
