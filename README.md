@@ -801,6 +801,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | ------- |
 | [0133-clone-graph](https://github.com/aikkku/leetcode-practice/tree/master/0133-clone-graph) |
 | [0207-course-schedule](https://github.com/aikkku/leetcode-practice/tree/master/0207-course-schedule) |
+| [1916-find-center-of-star-graph](https://github.com/aikkku/leetcode-practice/tree/master/1916-find-center-of-star-graph) |
 | [2121-find-if-path-exists-in-graph](https://github.com/aikkku/leetcode-practice/tree/master/2121-find-if-path-exists-in-graph) |
 ## Longest Common Subsequence
 |  |
