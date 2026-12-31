@@ -1,51 +1,44 @@
 class Solution {
 public:
-    int shortestPathBinaryMatrix(vector<vector<int>>& grid, queue<pair<int,int>>& q) {
-        if(q.empty()) return 0;
-        int rr = grid.size() - 1, cc = grid[0].size() - 1;
-
-        vector<pair<int,int>> d = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
-
-        int l = -1;
-        int r, c;
-
-        while(!q.empty()) {
-            int ql = q.size();
-            while(ql--) {
-                r = q.front().first;
-                c = q.front().second;
-                q.pop();
-
-                for(pair<int, int> p : d) {
-                    if(min(r + p.first, c + p.second) < 0 or r + p.first > rr or c + p.second > cc or grid[r + p.first][c + p.second] != 1) {
-                        continue;
-                    }
-                    q.push({r + p.first, c + p.second});
-                    grid[r + p.first][c + p.second] = 0;
-                }
-            }
-            
-            l++;
-        }
-
-        return l;
-    }
-
     int orangesRotting(vector<vector<int>>& grid) {
         int ans = 0;
-        queue<pair<int,int>> q;
 
-        for(int i = 0; i < grid.size(); i++) {
-            for(int j = 0; j < grid[0].size(); j++) {
-                if(grid[i][j] == 2) q.push({i, j});
+        queue<pair<int, int>> q;
+
+        vector<pair<int, int>> dir = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+
+        for (int i = 0; i < grid.size(); i++) {
+            for (int j = 0; j < grid[0].size(); j++) {
+                if (grid[i][j] == 2) {
+                    q.push({i, j});
+                }
             }
         }
+        while (!q.empty()) {
 
-        ans += shortestPathBinaryMatrix(grid,q);
+            int tempSize = q.size();
+            for (int count = 0; count < tempSize; count++) {
+                int i = q.front().first, j = q.front().second;
+                for (auto [a, b] : dir) {
+                    if (i + a > -1 and i + a < grid.size() and j + b > -1 and
+                        j + b < grid[i + a].size() and
+                        grid[i + a][j + b] == 1) {
+                        grid[i + a][j + b] = 2;
+                        q.push({i + a, j + b});
+                    }
+                }
+                q.pop();
+            }
 
-        for(int i = 0; i < grid.size(); i++) {
-            for(int j = 0; j < grid[0].size(); j++) {
-                if(grid[i][j] == 1) return -1;
+            if (!q.empty())
+                ans++;
+        }
+
+        for (int i = 0; i < grid.size(); i++) {
+            for (int j = 0; j < grid[0].size(); j++) {
+                if (grid[i][j] == 1) {
+                    return -1;
+                }
             }
         }
 
