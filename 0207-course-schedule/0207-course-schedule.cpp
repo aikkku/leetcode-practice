@@ -1,54 +1,42 @@
 class Solution {
 public:
     struct Node {
-        int val;
-        vector<Node*> ns;
+        int status;
+        vector<int> ns;
 
-        Node() {}
+        Node(int status) { this->status = status; }
     };
 
-    bool cycle = false;
-
     unordered_map<int, Node*> nodes;
-    vector<int> visited;
+    bool cycle = 0;
 
-    void dfs(int id, vector<int>& topSort) {
-        if (cycle)
+    void dfs(int n, vector<int>& topSort) {
+        if (nodes[n]->status == 1) {
+            cycle = 1;
             return;
-
-        if (visited[id] == 2)
-            return;
-
-        if (visited[id] == 1) {
-            cycle = true;
+        } else if (nodes[n]->status == 2) {
             return;
         }
 
-        visited[id] = 1;
+        nodes[n]->status = 1;
 
-        for (int i = 0; i < nodes[id]->ns.size(); i++) {
-            dfs(nodes[id]->ns[i]->val, topSort);
+        for (int i = 0; i < nodes[n]->ns.size(); i++) {
+            dfs(nodes[n]->ns[i], topSort);
             if (cycle)
                 return;
         }
 
-        visited[id] = 2;
-
-        topSort.push_back(id);
+        nodes[n]->status = 2;
+        topSort.push_back(n);
     }
 
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
-        visited = vector<int>(numCourses, 0);
-
         for (int i = 0; i < numCourses; i++) {
-            Node* temp = new Node();
-            temp->val = i;
-
-            nodes[i] = temp;
+            nodes[i] = new Node(0);
         }
 
-        for (const vector<int>& preq : prerequisites) {
-            nodes[preq[0]]->ns.push_back(nodes[preq[1]]);
+        for (int i = 0; i < prerequisites.size(); i++) {
+            nodes[prerequisites[i][0]]->ns.push_back(prerequisites[i][1]);
         }
 
         vector<int> topSort;
