@@ -103,6 +103,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0448-find-all-numbers-disappeared-in-an-array](https://github.com/aikkku/leetcode-practice/tree/master/0448-find-all-numbers-disappeared-in-an-array) |
 | [0560-subarray-sum-equals-k](https://github.com/aikkku/leetcode-practice/tree/master/0560-subarray-sum-equals-k) |
 | [0594-longest-harmonious-subsequence](https://github.com/aikkku/leetcode-practice/tree/master/0594-longest-harmonious-subsequence) |
+| [0621-task-scheduler](https://github.com/aikkku/leetcode-practice/tree/master/0621-task-scheduler) |
 | [0636-exclusive-time-of-functions](https://github.com/aikkku/leetcode-practice/tree/master/0636-exclusive-time-of-functions) |
 | [0695-max-area-of-island](https://github.com/aikkku/leetcode-practice/tree/master/0695-max-area-of-island) |
 | [0721-accounts-merge](https://github.com/aikkku/leetcode-practice/tree/master/0721-accounts-merge) |
@@ -243,6 +244,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0122-best-time-to-buy-and-sell-stock-ii](https://github.com/aikkku/leetcode-practice/tree/master/0122-best-time-to-buy-and-sell-stock-ii) |
 | [0402-remove-k-digits](https://github.com/aikkku/leetcode-practice/tree/master/0402-remove-k-digits) |
 | [0435-non-overlapping-intervals](https://github.com/aikkku/leetcode-practice/tree/master/0435-non-overlapping-intervals) |
+| [0621-task-scheduler](https://github.com/aikkku/leetcode-practice/tree/master/0621-task-scheduler) |
 | [0680-valid-palindrome-ii](https://github.com/aikkku/leetcode-practice/tree/master/0680-valid-palindrome-ii) |
 | [1478-maximum-number-of-events-that-can-be-attended](https://github.com/aikkku/leetcode-practice/tree/master/1478-maximum-number-of-events-that-can-be-attended) |
 | [1529-max-difference-you-can-get-from-changing-an-integer](https://github.com/aikkku/leetcode-practice/tree/master/1529-max-difference-you-can-get-from-changing-an-integer) |
@@ -349,6 +351,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0347-top-k-frequent-elements](https://github.com/aikkku/leetcode-practice/tree/master/0347-top-k-frequent-elements) |
 | [0435-non-overlapping-intervals](https://github.com/aikkku/leetcode-practice/tree/master/0435-non-overlapping-intervals) |
 | [0594-longest-harmonious-subsequence](https://github.com/aikkku/leetcode-practice/tree/master/0594-longest-harmonious-subsequence) |
+| [0621-task-scheduler](https://github.com/aikkku/leetcode-practice/tree/master/0621-task-scheduler) |
 | [0721-accounts-merge](https://github.com/aikkku/leetcode-practice/tree/master/0721-accounts-merge) |
 | [0883-car-fleet](https://github.com/aikkku/leetcode-practice/tree/master/0883-car-fleet) |
 | [1014-k-closest-points-to-origin](https://github.com/aikkku/leetcode-practice/tree/master/1014-k-closest-points-to-origin) |
@@ -390,6 +393,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0560-subarray-sum-equals-k](https://github.com/aikkku/leetcode-practice/tree/master/0560-subarray-sum-equals-k) |
 | [0567-permutation-in-string](https://github.com/aikkku/leetcode-practice/tree/master/0567-permutation-in-string) |
 | [0594-longest-harmonious-subsequence](https://github.com/aikkku/leetcode-practice/tree/master/0594-longest-harmonious-subsequence) |
+| [0621-task-scheduler](https://github.com/aikkku/leetcode-practice/tree/master/0621-task-scheduler) |
 | [0721-accounts-merge](https://github.com/aikkku/leetcode-practice/tree/master/0721-accounts-merge) |
 | [0817-design-hashmap](https://github.com/aikkku/leetcode-practice/tree/master/0817-design-hashmap) |
 | [0906-walking-robot-simulation](https://github.com/aikkku/leetcode-practice/tree/master/0906-walking-robot-simulation) |
@@ -478,6 +482,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | ------- |
 | [0347-top-k-frequent-elements](https://github.com/aikkku/leetcode-practice/tree/master/0347-top-k-frequent-elements) |
 | [0594-longest-harmonious-subsequence](https://github.com/aikkku/leetcode-practice/tree/master/0594-longest-harmonious-subsequence) |
+| [0621-task-scheduler](https://github.com/aikkku/leetcode-practice/tree/master/0621-task-scheduler) |
 | [1510-find-lucky-integer-in-an-array](https://github.com/aikkku/leetcode-practice/tree/master/1510-find-lucky-integer-in-an-array) |
 | [1708-design-parking-system](https://github.com/aikkku/leetcode-practice/tree/master/1708-design-parking-system) |
 | [2140-longest-subsequence-repeated-k-times](https://github.com/aikkku/leetcode-practice/tree/master/2140-longest-subsequence-repeated-k-times) |
@@ -530,6 +535,7 @@ A collection of LeetCode questions to ace the coding interviews! - Created using
 | [0239-sliding-window-maximum](https://github.com/aikkku/leetcode-practice/tree/master/0239-sliding-window-maximum) |
 | [0295-find-median-from-data-stream](https://github.com/aikkku/leetcode-practice/tree/master/0295-find-median-from-data-stream) |
 | [0347-top-k-frequent-elements](https://github.com/aikkku/leetcode-practice/tree/master/0347-top-k-frequent-elements) |
+| [0621-task-scheduler](https://github.com/aikkku/leetcode-practice/tree/master/0621-task-scheduler) |
 | [0789-kth-largest-element-in-a-stream](https://github.com/aikkku/leetcode-practice/tree/master/0789-kth-largest-element-in-a-stream) |
 | [1014-k-closest-points-to-origin](https://github.com/aikkku/leetcode-practice/tree/master/1014-k-closest-points-to-origin) |
 | [1127-last-stone-weight](https://github.com/aikkku/leetcode-practice/tree/master/1127-last-stone-weight) |
