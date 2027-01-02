@@ -1,56 +1,50 @@
-class Node {
-public:
-    unordered_map<char, Node*> children;
-    bool word;
-
-    Node() {
-        word = false;
-    }
-};
-
 class Trie {
 public:
-    Trie() {
-        root = new Node();
-    }
-    
+    Trie() { root = new TrieNode(); }
+
     void insert(string word) {
-        Node* cur = root;
+        TrieNode* cur = root;
+        for (char c : word) {
+            if (cur->children_.count(c) == 0)
+                cur->children_[c] = new TrieNode();
 
-        for(int i = 0; i < word.length(); i++) {
-            if(cur->children.find(word[i]) == cur->children.end()) {
-                cur->children[word[i]] = new Node();
-            }
-            cur = cur->children[word[i]];
+            cur = cur->children_[c];
         }
 
-        cur->word = true;
+        cur->word_ = true;
     }
-    
+
     bool search(string word) {
-        Node* cur = root;
-        for(int i = 0; i < word.length(); i++) {
-            if(cur->children.find(word[i]) == cur->children.end()) {
+        TrieNode* cur = root;
+        for (char c : word) {
+            if (cur->children_.count(c) == 0)
                 return false;
-            }
-            cur = cur->children[word[i]];
+
+            cur = cur->children_[c];
         }
 
-        return cur->word;
+        return cur->word_;
     }
-    
+
     bool startsWith(string prefix) {
-        Node* cur = root;
-        for(int i = 0; i < prefix.length(); i++) {
-            if(cur->children.find(prefix[i]) == cur->children.end()) {
+        TrieNode* cur = root;
+        for (char c : prefix) {
+            if (cur->children_.count(c) == 0)
                 return false;
-            }
-            cur = cur->children[prefix[i]];
+
+            cur = cur->children_[c];
         }
 
         return true;
     }
 
 private:
-    Node* root;
+    struct TrieNode {
+        unordered_map<char, TrieNode*> children_;
+        bool word_ = false;
+
+        TrieNode() {}
+    };
+
+    TrieNode* root;
 };
